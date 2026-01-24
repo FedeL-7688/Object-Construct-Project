@@ -1,0 +1,10 @@
+#bookshelf{
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(50px,200px));
+    grid-template-rows: repeat(auto-fill,minmax(100px,200px));
+    gap: 15px;
+}
+.item{
+    background-color: aqua;
+    
+}
