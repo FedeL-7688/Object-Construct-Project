@@ -1,3 +1,8 @@
+//class object conversion
+//step 1: recognize the book object and transform it into class
+//step 2: create the constructor inside the class so all the info for every book is reserved there.
+//step 3: create the functions in the class field beneath the constructor to work with the book constructor
+
 function checkState(element) {
   return element
     ? "The book has been read ✔️"
@@ -23,21 +28,21 @@ function removeBook(id) {
   }
 }
 
-function Book(title, author, pages, readState) {
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.readState = readState;
-  this.id = idGenerator(title);
+class Book {
+  constructor(title, author, pages, readState) {
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.readState = readState;
+    this.id = idGenerator(title);
+  }
+
+  toggleStatus(){
+    this.readState = !this.readState;
+    return this.readState
+  }
 }
 
-Object.defineProperty(Book.prototype, "toggleStatus", {
-  value: function () {
-    this.readState = !this.readState;
-    return this.readState;
-  },
-  enumerable: false,
-});
 
 library = [];
 
@@ -46,7 +51,7 @@ function addBookToLibrary(title, author, pages, readState) {
   library.push(book);
 }
 
-console.log(addBookToLibrary("hola", "juan", "60", true));
+addBookToLibrary("hola", "juan", "60", true);
 addBookToLibrary("Hola", "pepe", "40", false);
 addBookToLibrary("La Odisea", "Homero", "600", false);
 addBookToLibrary("La Puta Vida", "Jordi Wild", "150", false);
@@ -106,7 +111,6 @@ bookRead = document.querySelector("#read");
 
 loadBook = document.querySelector("#loadBook");
 loadBook.addEventListener("click", () => {
-  event.preventDefault();
   addBookToLibrary(
     bookName.value,
     bookAuthor.value,
